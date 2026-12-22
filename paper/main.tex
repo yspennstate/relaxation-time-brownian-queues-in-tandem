@@ -1,0 +1,727 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={The relaxation time of softly reflected Brownian queues in tandem},pdfauthor={Yitzchak Shmalo}}
+
+\title[Relaxation time of Brownian queues in tandem]{The relaxation time of softly reflected Brownian queues in tandem}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\subjclass[2020]{60J60, 60K25, 60H10, 37A25}
+\keywords{Brownian queues in tandem, O'Connell--Yor process, reflected Brownian motion, relaxation time, total variation}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We study the diffusion $dX_i=dB_i+(\mu_i+u(X_i)-u(X_{i-1}))\,dt$, $1\le i\le d$, in which a decreasing force $u$ replaces
+the reflection of $d$ Brownian queues in tandem. Tang conjectured that its distance to equilibrium in total variation decays
+at an exponential rate of order $1/d$. We prove a rate of order $1/d$ for decreasing forces with a slope condition and any
+nondegenerate noise, with a constant that depends only on the force, the smallest drift and the largest variance. If the
+noises are also independent, or if $u(x)=e^{-x}$, the drifts are bounded away from $0$ and the covariance matrix is bounded, the rate stays bounded below as $d$ grows.
+For $u(x)=e^{-x}$, independent standard noises and all drifts equal to $-m$, it is $m^2/2$ if $m\le1$ and $m-1/2$ if $m\ge1$, in every
+dimension. A rate of order exactly $1/d$ does occur when only the first queue has a drift. Started from
+$0$ with all drifts equal to $-1$, the process needs a time of order $\log d$ to come close to equilibrium.
+\end{abstract}
+\maketitle
+\markboth{Relaxation time of Brownian queues in tandem}{Relaxation time of Brownian queues in tandem}
+
+\section{Introduction}\label{sec:intro}
+
+Let $B$ be a Brownian motion in $\R^d$ whose covariance matrix $\Gamma$ per unit time is positive definite, let
+$\mu\in\R^d$, and let $u:\R\to[0,\infty)$ be nonincreasing with $u(+\infty)=0$. We consider
+\begin{equation}\label{eq:sde}
+ dX_i=dB_i+\bigl(\mu_i+u(X_i)-u(X_{i-1})\bigr)\,dt,\qquad 1\le i\le d,\qquad u(X_0):=0 .
+\end{equation}
+The coordinate $X_i$ is a softened version of the length of the $i$-th of $d$ queues in tandem: the force $u(X_i)$ keeps queue $i$ from
+going far below $0$, and what it adds to queue $i$ is taken from queue $i+1$. For $u(x)=e^{-x}$ this
+is the process studied by O'Connell and Yor~\cite{OY01} and O'Connell~\cite{OC12} in connection with directed polymers. Product-form invariant laws for this kind of
+interaction were found by O'Connell and Ortmann~\cite{OO15}, under a condition on $\Gamma$ which fails for
+$\Gamma=\Id$, $d\ge2$.
+
+Tang~\cite{Tang19} proved, for a class of forces and $\mu_i<0$, that~\eqref{eq:sde} \phantomsection\label{def:2}has a unique stationary law $\pi$ and converges to it exponentially fast in
+total variation, and asked how the rate depends on $d$. His Conjecture~1.5 says that there are $W:\R^d\to[1,\infty)$ and $C>0$ with
+\begin{equation}\label{eq:conj}
+ \norm{P_t(x,\cdot)-\pi}_\TV\le W(x)\,e^{-Ct/d},\qquad x\in\R^d,\ t\ge0,
+\end{equation}
+so that the relaxation time would be of order $d$. For one fixed $d$ this follows from the exponential ergodicity itself, so
+the content is in the dependence of $C$. It cannot be a constant for all negative drifts: for $u(x)=e^{-x}$, $\mu_i=-1/d$ and $\Gamma$ the identity matrix $\Id$, the best rate is $1/(2d^2)$, by
+Corollary~\ref{cor:cases}(b). We therefore ask for a $C$ that depends only on $u$, on a lower bound for the $\abs{\mu_i}$ and on an upper bound
+for the variances $\Gamma_{ii}$.
+
+For Brownian motion reflected in an orthant, bounds on the relaxation time that are polynomial in $d$ were proved by
+Blanchet and Chen~\cite{BC20} and by Banerjee and Budhiraja~\cite{BB20}, in Wasserstein distance, and Banerjee and
+Brown~\cite{BB23} proved that finitely many coordinates can converge at a speed which does not depend on $d$. We know of no
+earlier result on the dependence on $d$ in~\eqref{eq:conj}.
+
+\subsection*{Exponential forces}
+Write $S_j=X_1+\dots+X_j$ and, for the data of the problem,
+\begin{equation}\label{eq:mq}
+ m_j=-(\mu_1+\dots+\mu_j),\qquad q_j=\Var\bigl(B_1(1)+\dots+B_j(1)\bigr)=\sum_{k,l\le j}\Gamma_{kl}.
+\end{equation}
+Our first class of forces is
+\begin{equation}\label{eq:E}
+ u(x)=e^{-\beta x}g(x),\qquad 0<\inf g\le\sup g<\infty,\qquad \sup\abs{g'}<\infty,
+\end{equation}
+where $\beta>0$ and $g\in C^1(\R)$ is nonincreasing. For it we put
+\begin{equation}\label{eq:delta}
+ \delta_*=\max_{0\le\theta\le\beta}\ \min_{1\le j\le d}\Bigl(\theta m_j-\frac{\theta^2q_j}2\Bigr).
+\end{equation}
+Total variation distance is the supremum over events.
+
+\begin{theorem}\label{thm:exp}
+Let $u$ be as in~\eqref{eq:E}, let $\Gamma$ be positive definite and let $m_j>0$ for every $j$. Then \eqref{eq:sde} has a unique stationary
+law $\pi$, and $\delta_*>0$. Let $\theta$ attain the maximum in~\eqref{eq:delta} and let $n_*$ be the number of $j$ with
+$\theta m_j-\theta^2q_j/2=\delta_*$. There is a finite $C$, depending on $d,\mu,\Gamma,u$, such that for all $x\in\R^d$ and $t\ge0$
+\begin{equation}\label{eq:thm1}
+ \norm{P_t(x,\cdot)-\pi}_\TV\le C\Bigl(1+\sum_{j=1}^de^{\theta(x_1+\dots+x_j)}\Bigr)(1+t)^{n_*-1}e^{-\delta_*t}.
+\end{equation}
+\end{theorem}
+
+In words, the distance to equilibrium decays at the rate $\delta_*$, up to a power of $t$ when several levels $j$ are equally slow, and $\delta_*$ is computed from the drifts and variances of the $d$ sums alone.
+The condition $m_j>0$ is weaker than $\mu_i<0$. The next theorem bounds the rate from above.
+
+\begin{theorem}\label{thm:upper}
+In the setting of Theorem~\ref{thm:exp} suppose that $\delta\ge0$ and $W:\R^d\to[0,\infty)$ is measurable with $\norm{P_t(x,\cdot)-\pi}_\TV\le W(x)e^{-\delta t}$
+for all $x$ and $t$.
+\begin{enumerate}
+\item For every $j$, $\delta\le 8m_j^2Q_j/q_j^2$ with $Q_j=\max_{l\le j}q_l$. If moreover $m_l\ge m_j$ and $q_l\le q_j$ for all
+$l\le j$, then $\delta\le 2m_j^2/q_j$.
+\item $\delta\le m_1^2/(2q_1)$. If $g$ is constant and $m_1>\beta q_1$, then $\delta\le\beta m_1-\beta^2q_1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:cases}
+Let $u$ be as in~\eqref{eq:E}.
+\begin{enumerate}
+\item[(a)] If $\mu_i\le-m<0$ for all $i$ and the largest eigenvalue of $\Gamma$ is at most $v$, then
+\[
+ \delta_*\ge\rho(m,v):=\begin{cases}m^2/(2v),&m\le\beta v,\\ \beta m-\beta^2v/2,&m\ge\beta v,\end{cases}
+\]
+in every dimension.
+\item[(b)] If in addition $g$ is constant, $\mu_1=-m$ and $\Gamma_{11}=v$, then $\delta_*=\rho(m,v)$ and no larger rate is possible. In particular this
+holds for $\Gamma=v\Id$ and $\mu=(-m,\dots,-m)$.
+\item[(c)] If $\mu_i\le-m<0$ and $\Gamma_{ii}\le v$ for all $i$, then $\delta_*\ge\min\{\beta m/2,\ m^2/(2dv)\}$.
+\item[(d)] If $\Gamma=\Id$, $\mu=(-m,0,\dots,0)$ and $0<m\le\beta d$, then $\delta_*=m^2/(2d)$, and no rate above $2m^2/d$ is possible.
+\end{enumerate}
+\end{corollary}
+
+So for drifts bounded away from $0$ and a bounded covariance matrix the relaxation time stays bounded as $d\to\infty$, and for the data of (b) it is known exactly.
+Part (d) shows that the order $d$ does occur, when the queues after the first have no drift of their own. With $\mu_i=-m/d^2$ for $i\ge2$ all drifts are
+negative, $m\le m_j\le m(1+1/d)$, and Theorem~\ref{thm:upper}(1) still gives a rate of at most $32m^2/d$.
+
+The formula~\eqref{eq:delta} has the following meaning. The sum $S_j$ behaves far from equilibrium like a Brownian motion with drift
+$-m_j$ and variance $q_j$, for which $\E e^{\theta S_j(t)}$ decays at rate $\theta m_j-\theta^2q_j/2$, and the slowest of the $d$ sums decides
+(Figure~\ref{fig:levels}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=4.6cm,y=1.05cm]
+\begin{scope}
+ \draw[->] (0,0)--(1.12,0) node[right]{$\theta$};
+ \draw[->] (0,-0.3)--(0,3.4);
+ \foreach \j in {2,3,4,5,6} \draw[gray] plot[domain=0:1,samples=40] (\x,{\j*(\x-\x*\x/2)});
+ \draw[very thick] plot[domain=0:1,samples=40] (\x,{\x-\x*\x/2});
+ \draw[dashed] (0,0.5)--(1,0.5); \node[left] at (0,0.5){$\frac12$};
+ \draw (1,0.06)--(1,-0.06) node[below]{$1$};
+ \node[right] at (1,3){$j=6$}; \node[right] at (1,0.55){$j=1$};
+ \node at (0.55,-0.9){$\mu=(-1,\dots,-1)$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+ \draw[->] (0,0)--(1.12,0) node[right]{$\theta$};
+ \draw[->] (0,-0.3)--(0,3.4);
+ \begin{scope}[y=5.25cm]
+ \foreach \j in {1,...,5} \draw[gray] plot[domain=0:{min(1,2/\j)},samples=40] (\x,{\x-\j*\x*\x/2});
+ \draw[very thick] plot[domain=0:0.3333,samples=40] (\x,{\x-3*\x*\x});
+ \draw[dashed] (0,0.0833)--(0.1667,0.0833); \node[left] at (0,0.0833){$\frac1{12}$};
+ \node[right] at (1,0.5){$j=1$};
+ \end{scope}
+ \draw (1,0.06)--(1,-0.06) node[below]{$1$};
+ \node at (0.55,-0.9){$\mu=(-1,0,\dots,0)$};
+\end{scope}
+\end{tikzpicture}
+\caption{The functions $\theta m_j-\theta^2q_j/2$ for $d=6$, $\Gamma=\Id$, $\beta=1$. The number $\delta_*$ is the maximum of their minimum (thick). On the
+left the first sum is the slowest and $\delta_*=1/2$ for every $d$; on the right the last one is, and $\delta_*=1/(2d)$. The vertical scales differ.}
+\label{fig:levels}
+\end{figure}
+
+\subsection*{The time to reach equilibrium}
+A bounded relaxation time does not mean that equilibrium is reached in bounded time, because the factor $C$ in~\eqref{eq:thm1} depends on $d$.
+
+\begin{theorem}\label{thm:mix}
+Let $u(x)=e^{-x}$, $\Gamma=\Id$ and $\mu_i=-1$ for all $i$. For $x\in\R^d$ put
+$K_x=\max\bigl(0,\max_{j}\frac1j(x_1+\dots+x_j)\bigr)$. There is a universal $c$ such that $\norm{P_t(x,\cdot)-\pi}_\TV\le\epsilon$ for all
+$0<\epsilon<1$ and all
+\begin{equation}\label{eq:mix}
+ t\ge 2K_x+c\,\bigl(1+\log d+\log(1/\epsilon)\bigr).
+\end{equation}
+Conversely, for every $\gamma\in(0,1)$, $\norm{P_t(0,\cdot)-\pi}_\TV\to1$ as $d\to\infty$ when $t=(1-\gamma)\log d$.
+\end{theorem}
+
+\subsection*{General decreasing forces}
+Let $u:\R\to[0,\infty)$ be locally Lipschitz and nonincreasing with $u(+\infty)=0$, and let
+\begin{equation}\label{eq:phi}
+ \varphi(z)=\inf\Bigl\{\frac{u(x)-u(y)}{y-x}:\ x<y\le z\Bigr\}\ge0 .
+\end{equation}
+For $u\in C^1$ this is $\inf_{w\le z}(-u'(w))$. The function $\varphi$ is nonincreasing. Our condition is, for a given $m>0$,
+\begin{equation}\label{eq:D}
+ \text{there is a $z_1$ with}\quad u(z_1)<\frac m2\quad\text{and}\quad\varphi(z_1)>0 .
+\end{equation}
+It says that $u$ falls at some positive speed to the left of $z_1$, and it asks nothing but monotonicity to the right of $z_1$. It holds for every $m$ if $u$ is $C^1$ and convex with $u>0$, for
+example for $e^{-x}+e^{-3x}$ and $\exp(e^{-x})-1$, which are not of the form~\eqref{eq:E}.
+
+\begin{theorem}\label{thm:gen}
+Let $m,v>0$ and let $u$ satisfy~\eqref{eq:D}. There is a $\lambda>0$, depending only on $u,m,v$, with the following property. Let $\Gamma$ be positive definite with
+$\Gamma_{ii}\le v$ and let $\mu_i\le-m$ for all $i\le d$. Then \eqref{eq:sde} has a unique stationary law $\pi$ and
+there is a finite $W:\R^d\to[1,\infty)$ with
+\[
+ \norm{P_t(x,\cdot)-\pi}_\TV\le W(x)e^{-\lambda t/d},\qquad x\in\R^d,\ t\ge0 .
+\]
+If $\Gamma$ is diagonal, there is a finite $W$ with $\norm{P_t(x,\cdot)-\pi}_\TV\le W(x)e^{-\lambda t}$.
+\end{theorem}
+
+Theorem~\ref{thm:gen} gives~\eqref{eq:conj} for these forces, with $C=\lambda$. The value of $\lambda$ that comes out of the proof is explicit but small. For $u(x)=e^{-x}$ and $m=v=1$ it is about $0.034$, while the rate
+in Corollary~\ref{cor:cases}(b) is $1/2$. Tang's assumptions also allow forces that increase on part of $(0,\infty)$. Theorem~\ref{thm:gen}
+does not cover them, nor forces that are constant on an interval at a height of at least $m/2$, nor forces whose slope comes close to $0$ far to the left.
+
+\subsection*{Method}
+All proofs use the sums $S_j$, for which the forces telescope: the drift of $S_j$ contains only $u(X_j)$. In Section~\ref{sec:prelim} we show that
+two solutions with the same noise can be made to meet at the cost of the distance of their sums. For the forces~\eqref{eq:E} the variables $e^{\beta S_j}$ satisfy a triangular system
+that is linear when $g$ is constant, and Section~\ref{sec:exp} follows moments of order at most $1$ through it. The
+upper bounds are in Section~\ref{sec:upper} and Theorem~\ref{thm:mix} is proved in Section~\ref{sec:mix}. For general forces the difference of two solutions moves from level to level as a particle does that jumps
+from $j$ to $j-1$ at a random rate; we bound these rates from below by functions of $d$ scalar diffusions (Section~\ref{sec:gen}). Section~\ref{sec:open} lists open problems. The results are summarized in Table~\ref{tab:results}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\hline
+Result & Force and noise & Statement & Proof\\
+\hline
+Theorem~\ref{thm:exp} & \eqref{eq:E}, any $\Gamma$ & rate at least $\delta_*$ & Section~\ref{sec:exp}\\
+Theorem~\ref{thm:upper} & \eqref{eq:E}, any $\Gamma$ & upper bounds for the rate & Section~\ref{sec:upper}\\
+Corollary~\ref{cor:cases} & \eqref{eq:E}, any $\Gamma$ & values and bounds of $\delta_*$ & Section~\ref{sec:upper}\\
+Theorem~\ref{thm:mix} & $e^{-x}$, $\Gamma=\Id$, $\mu_i=-1$ & time to equilibrium of order $\log d$ & Section~\ref{sec:mix}\\
+Theorem~\ref{thm:gen} & decreasing with~\eqref{eq:D} & rate at least $\lambda/d$, or $\lambda$ if $\Gamma$ is diagonal & Section~\ref{sec:gen}\\
+\hline
+\end{tabular}
+\caption{The results and where they are proved.}\label{tab:results}
+\end{table}
+
+\section{Preliminaries}\label{sec:prelim}
+
+This section contains three facts that hold for all nonincreasing forces: global existence, a contraction property of the sums, and a coupling bound for the total variation distance.
+
+Let $C_j=B_1+\dots+B_j$, \phantomsection\label{def:9}so that $C_j(1)$ has variance $q_j$. Summing~\eqref{eq:sde} gives
+\begin{equation}\label{eq:S}
+ dS_j=dC_j+\bigl(-m_j+u(S_j-S_{j-1})\bigr)\,dt,\qquad 1\le j\le d,
+\end{equation}
+where $S_0:=0$, so that for $j=1$ the force is $u(S_1)$. The map $x\mapsto(x_1,x_1+x_2,\dots)$ is a bijection, so total variation distances for $X$ and for $S$ agree.
+We write $S_j(x)=x_1+\dots+x_j$ for a point $x$. Solutions of~\eqref{eq:S} are unique up to explosion since $u$ is locally Lipschitz.
+
+\begin{lemma}\label{lem:nonexp}
+Let $u\ge0$ be nonincreasing and locally Lipschitz. Then~\eqref{eq:sde} has a global solution, and
+$S_j(t)\ge S_j(0)+C_j(t)-m_jt$. Let $Z_k$ solve $dZ_k=dB_k+(\mu_k+u(Z_k))\,dt$. If $Z_k(0)\ge X_k(0)$, then $X_k(t)\le Z_k(t)$ for all $t$.
+\end{lemma}
+\begin{proof}
+The lower bound holds because $u\ge0$. The difference $X_k-Z_k$ is absolutely continuous with derivative
+$u(X_k)-u(X_{k-1})-u(Z_k)\le u(X_k)-u(Z_k)$, which is at most $0$ when $X_k>Z_k$. So $(X_k-Z_k)_+$ does not increase. The scalar
+diffusion $Z_k$ does not explode: $Z_k(t)\ge Z_k(0)+B_k(t)+\mu_kt$, and above the level $0$ its drift is at most $\mu_k+u(0)$. Hence each $X_k$ is bounded above and each $S_j$
+is bounded below on bounded time intervals, and there is no explosion.
+\end{proof}
+
+\begin{lemma}\label{lem:max}
+Let $u$ be nonincreasing and let $S,\tilde S$ solve~\eqref{eq:S} with the same noise. Then for each $h\le d$ the quantity
+$\max_{j\le h}\abs{S_j(t)-\tilde S_j(t)}$ is nonincreasing in $t$.
+\end{lemma}
+\begin{proof}
+Let $D=S-\tilde S$, $D_0=0$. If $D_j=\max_{i\le h}\abs{D_i}>0$, then $D_j-D_{j-1}\ge0$, so $u(S_j-S_{j-1})\le u(\tilde S_j-\tilde S_{j-1})$ and the derivative of $D_j$ is at most $0$.
+The case $D_j=-\max_{i\le h}\abs{D_i}$ is symmetric. The derivative of a maximum of finitely many absolutely continuous functions is almost everywhere the
+derivative of one that attains it.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth}
+Let $u$ be as in Lemma~\ref{lem:nonexp}, let $\Gamma$ be positive definite and let $Q$ be the covariance matrix of $(C_1(1),\dots,C_d(1))$. For all $x,y\in\R^d$,
+\[
+ \norm{P_1(x,\cdot)-P_1(y,\cdot)}_\TV\le\min\Bigl\{1,\ \tfrac12\sqrt d\,\norm{Q^{-1/2}}\max_j\abs{S_j(x)-S_j(y)}\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+Write the noise as $C=Q^{1/2}w$ with a standard Brownian motion $w$, and let $b(s)$ be the drift in~\eqref{eq:S}. Let $S$ start from $s=S(x)$, and for $t<1$ let
+$dT=Q^{1/2}dw+b(T)\,dt+\frac{S-T}{1-t}\,dt$ with $T(0)=\tilde s=S(y)$. With $D=S-T$ we have $D'=b(S)-b(T)-D/(1-t)$, and the argument of Lemma~\ref{lem:max} gives
+$\norm{D(t)}_\infty\le(1-t)\norm{s-\tilde s}_\infty$. In particular $T$ does not explode and $T(t)\to S(1)$ as $t\to1$; put $T(1)=S(1)$.
+The process $\eta=Q^{-1/2}D/(1-t)$ is bounded in Euclidean norm by $\sqrt d\,\norm{Q^{-1/2}}\norm{s-\tilde s}_\infty$. By Girsanov's theorem there is a law $\tilde\P$ under which $w+\int\eta\,dt$ is a
+Brownian motion, and under $\tilde\P$ the process $T$ solves~\eqref{eq:S} from $\tilde s$. Hence the distance in question is at most
+the distance between $\P$ and $\tilde\P$, which by Pinsker's inequality is at most $(\frac12\cdot\frac12\E\int_0^1\abs{\eta}^2dt)^{1/2}$.
+\end{proof}
+
+\section{Exponential forces: proof of Theorem \ref{thm:exp}}\label{sec:exp}
+
+\subsection*{Scaling}
+The process $\beta X$ solves~\eqref{eq:sde} with $\beta^2\Gamma$, $\beta\mu$ and the force $\beta u(x/\beta)=e^{-x}\beta g(x/\beta)$. The numbers
+$m_j,q_j$ become $\beta m_j,\beta^2q_j$, and $\theta\in[0,\beta]$ becomes $p=\theta/\beta\in[0,1]$. \phantomsection\label{def:12}So in Sections~\ref{sec:exp} and~\ref{sec:upper} we
+take $\beta=1$. Put
+\[
+ r_j(p)=pm_j-\tfrac12p^2q_j,\qquad a=\inf g,\qquad L=\sup g+\sup\abs{g'}.
+\]
+Since every $m_j$ is positive, $r_j(p)>0$ for all $j$ when $p>0$ is small, so $\delta_*>0$.
+
+\subsection*{A triangular system}
+Let $Y_j=e^{S_j}$, $Y_0=1$, and
+\[
+ H_j(s,t)=\exp\bigl(C_j(t)-C_j(s)-m_j(t-s)\bigr).
+\]
+By~\eqref{eq:S}, $Y_j(t)/H_j(0,t)$ is continuously differentiable with derivative $Y_ju(X_j)/H_j(0,t)$, and
+$Y_ju(X_j)=Y_{j-1}g(\log(Y_j/Y_{j-1}))$. So
+\begin{equation}\label{eq:Y}
+ Y_j(t)=H_j(0,t)Y_j(0)+\int_0^tH_j(s,t)\,F(Y_j(s),Y_{j-1}(s))\,ds,\qquad F(y,z)=z\,g(\log(y/z)).
+\end{equation}
+We have $az\le F(y,z)\le Lz$, and with $w=\log(y/z)$
+\[
+ \partial_yF=\frac zy\,g'(w)\le0,\qquad 0\le\partial_zF=g(w)-g'(w)\le L .
+\]
+
+\begin{lemma}\label{lem:block}
+There are random variables $M_{jl}\ge0$ $(1\le l\le j\le d)$ and $h_j,h_j'>0$ $(1\le j\le d)$, functions of the noise on $[0,1]$ only, with these properties.
+\begin{enumerate}
+\item If $Y,\tilde Y$ solve~\eqref{eq:Y} with the same noise, then
+$\abs{Y_j(1)-\tilde Y_j(1)}\le\sum_{l\le j}M_{jl}\abs{Y_l(0)-\tilde Y_l(0)}$.
+\item $h_j\le Y_j(1)\le\sum_{l\le j}M_{jl}Y_l(0)+h_j'$.
+\item $M_{jj}=H_j(0,1)$, and $\E M_{jj}^p=e^{-r_j(p)}$ for $p>0$.
+\item $M_{jl}$, $h_j'$ and $1/h_j$ have finite moments of every order.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $D_j=Y_j-\tilde Y_j$. The derivative of the quotient $D_j(t)/H_j(0,t)$ is
+\[ \bigl(F(Y_j,Y_{j-1})-F(\tilde Y_j,\tilde Y_{j-1})\bigr)/H_j(0,t). \]
+ We change first the argument $y$ and then $z$. The first change contributes a term whose sign is opposite to that
+of $D_j$, the second a term of size at most $L\abs{D_{j-1}}$. Hence
+\[
+ \abs{D_j(t)}\le H_j(0,t)\abs{D_j(0)}+L\int_0^tH_j(s,t)\abs{D_{j-1}(s)}\,ds,\qquad D_0=0 .
+\]
+Iterating in $j$ gives (1), where $M_{jl}$ is $L^{j-l}$ times the integral over $0\le s_l\le\dots\le s_{j-1}\le1$ of
+\begin{equation}\label{eq:M}
+ H_l(0,s_l)H_{l+1}(s_l,s_{l+1})\cdots H_j(s_{j-1},1).
+\end{equation}
+The bounds $az\le F(y,z)\le Lz$ in~\eqref{eq:Y} give (2) in the same way, where $h_j$ and $h_j'$ are $a^j$ and $L^j$ times the integral over $0\le s_0\le\dots\le s_{j-1}\le1$ of
+$H_1(s_0,s_1)\cdots H_j(s_{j-1},1)$; this is the contribution of $Y_0=1$. Part (3) is the Laplace transform of a Gaussian variable. For (4) let
+$J=\max_j\bigl(2\sup_{t\le1}\abs{C_j(t)}+m_j\bigr)$. Every $H_j(s,t)$ with $0\le s\le t\le1$ lies in $[e^{-J},e^J]$, so
+$M_{jl}$ and $h_j'$ are at most $(1+L)^de^{dJ}$, and $h_j\ge a^je^{-dJ}/j!$. Finally $\E e^{cJ}<\infty$ for every $c$.
+\end{proof}
+
+By the Markov property the lemma applies on every interval $[n,n+1]$, with variables that are independent of the past.
+
+\subsection*{Moments}
+Fix $p\in(0,1]$ and let $K$ be the lower triangular matrix with entries $K_{jl}=\E M_{jl}^p$. Its diagonal entries are $e^{-r_j(p)}$.
+Since $(\sum a_i)^p\le\sum a_i^p$ for $a_i\ge0$, Lemma~\ref{lem:block} and independence give
+\begin{align}
+ \bigl(\E\abs{Y_j(n)-\tilde Y_j(n)}^p\bigr)_j&\le K^n\bigl(\E\abs{Y_j(0)-\tilde Y_j(0)}^p\bigr)_j,\label{eq:contr}\\
+ \bigl(\E Y_j(n+1)^p\bigr)_j&\le K\bigl(\E Y_j(n)^p\bigr)_j+\bigl(\E (h_j')^p\bigr)_j,\label{eq:mom}
+\end{align}
+entry by entry. The entry $(K^n)_{jl}$ is a finite sum, over chains $j=i_0>\dots>i_k=l$, of products of off-diagonal entries of $K$ times the complete homogeneous polynomial of degree $n-k$ in the
+diagonal entries met by the chain. If $\min_jr_j(p)=r$ is attained by $n_*$ indices, then
+\begin{equation}\label{eq:Kn}
+ \norm{K^n}\le C(1+n)^{n_*-1}e^{-rn}.
+\end{equation}
+
+Now let $p$ attain $\max_{0\le p\le1}\min_jr_j(p)=\delta_*$. Then $p>0$. Let
+$V(x)=1+\sum_je^{pS_j(x)}$ and $\chi_n=(1+n)^{n_*-1}e^{-\delta_*n}$. \phantomsection\label{def:14}Constants $C$ may change from line to line and may depend on all the data except starting points and time.
+From~\eqref{eq:mom} and~\eqref{eq:Kn}, $\sup_n\E_xV(X(n))\le CV(x)$. The bounds of Lemma~\ref{lem:block} hold on $[0,t]$ for $t\le1$ with the same $J$, so
+\begin{equation}\label{eq:supV}
+ \sup_{t\ge0}\E_xV(X(t))\le CV(x).
+\end{equation}
+
+\subsection*{From moments to total variation}
+Let $X,\tilde X$ start from $x,y$ with the same noise. By~\eqref{eq:contr} and~\eqref{eq:Kn},
+$\sum_j\E\abs{Y_j(n)-\tilde Y_j(n)}^p\le C(V(x)+V(y))\chi_n$. Since $\abs{\log s-\log s'}\le\abs{s-s'}/\min(s,s')$, Lemma~\ref{lem:block} on $[n,n+1]$ gives
+\[
+ \abs{S_j(n+1)-\tilde S_j(n+1)}^p\le\sum_{l\le j}\Bigl(\frac{M_{jl}}{h_j}\Bigr)^p\abs{Y_l(n)-\tilde Y_l(n)}^p ,
+\]
+where $M_{jl}/h_j$ is independent of the last factor and has finite moments. We take expectations and then apply Lemma~\ref{lem:smooth} on $[n+1,n+2]$. As
+$\min\{1,cs\}\le(cs)^p$ for $c,s\ge0$, this gives
+\begin{equation}\label{eq:pair}
+ \norm{P_{n+2}(x,\cdot)-P_{n+2}(y,\cdot)}_\TV\le C\,(V(x)+V(y))\,\chi_n .
+\end{equation}
+The left side does not increase when $n+2$ is replaced by a larger time. So \eqref{eq:pair} holds for all real times $t\ge0$, with
+$\chi_t=(1+t)^{n_*-1}e^{-\delta_*t}$ on the right and a new $C$.
+
+For $s\ge0$, \eqref{eq:pair} and~\eqref{eq:supV} give
+\[
+ \norm{P_{t+s}(x,\cdot)-P_t(x,\cdot)}_\TV\le\int P_s(x,dy)\norm{P_t(y,\cdot)-P_t(x,\cdot)}_\TV\le CV(x)\chi_t .
+\]
+So $P_t(x,\cdot)$ converges in total variation as $t\to\infty$. By~\eqref{eq:pair} the limit $\pi$ does not depend on $x$, and it is stationary. Letting $s\to\infty$ we get~\eqref{eq:thm1}. If $\pi'$ is another
+stationary law, then $\pi'=\int\pi'(dx)P_t(x,\cdot)\to\pi$. This proves Theorem~\ref{thm:exp}. \qed
+
+\begin{remark}\label{rem:mom}
+If $p\in(0,1]$ and $r_j(p)>0$ for all $j$, then \eqref{eq:mom} bounds $\E_xY_j(n)^p$ in $n$, and so $\int e^{pS_j}d\pi<\infty$ by Fatou's lemma.
+\end{remark}
+
+\section{Upper bounds for the rate}\label{sec:upper}
+
+\subsection*{Proof of Theorem \ref{thm:upper}(1)}
+We compare the tail of $S_j$ under $\pi$ with its tail at time $n$ from a fixed point. Let $A>0$.
+
+\emph{Under $\pi$.} Choose $R$ with $\pi(S_j>-R)\ge\frac12$ and let $s=An/m_j$. By stationarity and Lemma~\ref{lem:nonexp},
+\begin{equation}\label{eq:lowtail}
+ \pi(S_j>An)\ge\tfrac12\P\bigl(C_j(s)>m_js+An+R\bigr)=\tfrac12\P\bigl(C_j(s)>2An+R\bigr)=e^{-(2Am_j/q_j)n+o(n)},
+\end{equation}
+since $(2An)^2/(2q_js)=2Am_jn/q_j$.
+
+\emph{From a fixed point $x$.} Let $p>0$. We claim
+\begin{equation}\label{eq:uptail}
+ \E_xY_j(n)^p\le C(1+n)^Ce^{\ell n},\qquad \ell=\max\bigl\{0,\max_{l\le j}(-r_l(p))\bigr\}.
+\end{equation}
+For $p\le1$ this follows by iterating~\eqref{eq:mom} for the first $j$ levels. For $p>1$ we use Minkowski's inequality instead: the vector of norms $(\E Y_i(n)^p)^{1/p}$, $i\le j$, satisfies the recursion with the matrix
+$(\E M_{il}^p)^{1/p}$, whose diagonal entries are $e^{-r_i(p)/p}$. Hence $\P_x(S_j(n)>An)\le C(1+n)^Ce^{-(pA-\ell)n}$.
+
+If $pA-\ell>2Am_j/q_j$ for some $p$, then $W(x)e^{-\delta n}\ge\pi(S_j>An)-\P_x(S_j(n)>An)\ge e^{-(2Am_j/q_j)n+o(n)}$, and so $\delta\le2Am_j/q_j$. It
+remains to choose $A$ and $p$.
+
+First let $m_l\ge m_j$ and $q_l\le q_j$ for $l\le j$. Take $A>m_j$ and $p=(A+m_j)/q_j$. Then $-r_l(p)\le p^2q_j/2-pm_j=p(A-m_j)/2$ for $l\le j$, so
+$\ell\le p(A-m_j)/2$ and
+\[
+ pA-\ell\ge\frac{p(A+m_j)}2=\frac{(A+m_j)^2}{2q_j}>\frac{2Am_j}{q_j}.
+\]
+So $\delta\le2Am_j/q_j$ for every $A>m_j$, that is $\delta\le2m_j^2/q_j$.
+
+In general take $A=4m_jQ_j/q_j$ and $p=A/Q_j$. Then $-r_l(p)<p^2Q_j/2$ for $l\le j$, so $\ell<p^2Q_j/2$ and $pA-\ell>A^2/(2Q_j)=2Am_j/q_j$. This gives $\delta\le2Am_j/q_j=8m_j^2Q_j/q_j^2$. \qed
+
+\subsection*{Proof of Theorem \ref{thm:upper}(2)}
+The first coordinate is a diffusion on its own, $dX_1=dB_1+(-m_1+u(X_1))\,dt$. It is reversible with respect to the probability density $\eta$ with
+$\frac{q_1}2\eta'=(-m_1+u)\eta$, which is the first marginal of $\pi$. The assumed bound gives the same bound for $X_1$ with $W_1(x_1)=W(x_1,0,\dots,0)$. We first show that the spectral gap of $X_1$ in $L^2(\eta)$ is at least $\delta$. Let
+$f$ be bounded and equal to $0$ outside $\{W_1\le N\}$, and let $\bar f=\int f\eta$. Then
+\[
+ \Bigl|\int(f-\bar f)P_t(f-\bar f)\,\eta\Bigr|=\Bigl|\int f(P_tf-\bar f)\,\eta\Bigr|\le2N\norm{f}_\infty^2e^{-\delta t}.
+\]
+The left side is $\int e^{-rt}\,dE(r)$ with $E$ the spectral measure of $f-\bar f$, so $E([0,\delta))=0$. The functions $f-\bar f$ are dense
+in the mean-zero part of $L^2(\eta)$ as $N$ varies, and the claim follows.
+
+\emph{First bound.} Let $h\in C_c^\infty(\R)$ with $\int h^2=1$ and let $f=h\eta^{-1/2}$. The energy of $f$ is
+\[
+ \frac{q_1}2\int (f')^2\eta=\frac{q_1}2\int\Bigl(h'-\frac{\eta'}{2\eta}h\Bigr)^2dx,\qquad\frac{\eta'}{2\eta}=\frac{-m_1+u}{q_1}.
+\]
+Move $h$ to the right without limit. Then $u\to0$ on its support, the energy tends to $\frac{q_1}2\int (h')^2+\frac{m_1^2}{2q_1}$, the mean $\int h\sqrt\eta$
+tends to $0$ and the variance of $f$ tends to $1$. Since $\int (h')^2$ can be made as small as we like, the gap is at most $m_1^2/(2q_1)$.
+
+\emph{Second bound.} Let $g\equiv k$ and $m_1>q_1$, and let $r=m_1-q_1/2$. By~\eqref{eq:Y}, $Y_1=e^{X_1}$ has
+$\E_yY_1(t)=e^{-rt}y+\frac kr(1-e^{-rt})$. As $\eta(x)$ is of order $e^{-2m_1x/q_1}$ at $+\infty$ and decays faster than any exponential at $-\infty$, $Y_1$ is in $L^2(\eta)$. So $Y_1-k/r$ is a nonzero mean-zero
+eigenfunction with $P_t(Y_1-k/r)=e^{-rt}(Y_1-k/r)$, and the gap is at most $r$. \qed
+
+\begin{remark}
+The two bounds in (2) are the bottom of the continuous spectrum and the first eigenvalue of a Schr\"odinger operator with Morse potential; the spectrum of $e^{X_1}$, a reciprocal gamma diffusion, is given by Leonenko and \v Suvak~\cite{LS10}.
+\end{remark}
+
+\subsection*{Proof of Corollary \ref{cor:cases}}
+(a) Here $m_j\ge jm$ and $q_j\le jv$, so $\theta m_j-\theta^2q_j/2\ge j(\theta m-\theta^2v/2)$. For $\theta=\min\{\beta,m/v\}$ the bracket is $\rho(m,v)>0$.
+(b) Now $m_1=m$, $q_1=v$. Theorem~\ref{thm:upper}(2) says that no rate exceeds $\rho(m,v)$; and $\delta_*\le\max_{\theta\le\beta}(\theta m_1-\theta^2q_1/2)=\rho(m,v)$.
+(c) By the Cauchy--Schwarz inequality $q_j\le j^2v$. For $\theta=\min\{\beta,m/(dv)\}$ we have $\theta jv\le m$, so
+$\theta m_j-\theta^2q_j/2\ge\theta jm-\theta j\cdot\theta jv/2\ge\theta jm/2\ge\theta m/2$.
+(d) Here $m_j=m$ and $q_j=j$. The minimum in~\eqref{eq:delta} is attained at $j=d$, and $\theta m-\theta^2d/2$ is largest at $\theta=m/d\le\beta$. The upper bound is Theorem~\ref{thm:upper}(1) with
+$j=d$. \qed
+
+\section{The time to reach equilibrium: proof of Theorem \ref{thm:mix}}\label{sec:mix}
+
+Let $u(x)=e^{-x}$, $\Gamma=\Id$, $\mu_i=-1$. Then $m_j=q_j=j$, $F(y,z)=z$, $L=a=1$ and the inequalities of Lemma~\ref{lem:block} are equalities, with
+$h_j=h_j'$. In particular the vector $\E Y(t)$ solves the linear system $\frac d{dt}\E Y_j=-\frac j2\E Y_j+\E Y_{j-1}$, $Y_0=1$.
+
+\subsection*{Means}
+As $r_j(1)=j/2>0$, Remark~\ref{rem:mom} shows that $Y_j$ is integrable under $\pi$, so
+\[
+ \int Y_j\,d\pi=\frac2j\int Y_{j-1}\,d\pi=\frac{2^j}{j!}.
+\]
+The propagator of the homogeneous system has the entries
+\begin{equation}\label{eq:T}
+ T_{lj}(t)=e^{-jt/2}\,\frac{\bigl[2(1-e^{-t/2})\bigr]^{l-j}}{(l-j)!}\le e^{-jt/2}\frac{2^{l-j}}{(l-j)!},\qquad 1\le j\le l,
+\end{equation}
+as one checks by differentiation. Let $X$ start from $x$, let $K=K_x$ and $t_b=2(K+\log(2d))$. In $\E_xY_l(t)$ the contribution of $Y_0=1$ is at most $2^l/l!$, its value in equilibrium. Since $Y_j(0)\le e^{jK}$ and
+$l!/(l-j)!\le d^j$, for $t\ge t_b$ the contribution of the starting point is at most
+\[
+ \sum_{j=1}^l\frac{2^{l-j}}{(l-j)!}e^{j(K-t/2)}\le\frac{2^l}{l!}\sum_{j\ge1}\Bigl(\frac{d\,e^{K-t/2}}2\Bigr)^j\le\frac{2^l}{l!}\sum_{j\ge1}4^{-j}.
+\]
+So $\E_xY_l(t)\le2\cdot2^l/l!$ for $t\ge t_b$.
+
+\subsection*{One unit of time in logarithmic coordinates}
+With $M_{jl}$, $h_j$ from Lemma~\ref{lem:block} we claim
+\begin{equation}\label{eq:Mh}
+ \E\frac{M_{jl}}{h_j}\le e^{3j}\frac{j!}{(j-l)!} .
+\end{equation}
+In~\eqref{eq:M} the times $s_l\le\dots\le s_{j-1}$ range over a simplex of volume $1/(j-l)!$, and for each choice of them the integrand is $\exp(G-\Delta)$, where
+$G=\int_0^1dC_{i(r)}(r)$ and $\Delta=\int_0^1i(r)\,dr$ for a nondecreasing step function $i(r)\in\{l,\dots,j\}$. So $\Var G=\int_0^1i(r)\,dr\le j$ and $0\le\Delta\le j$. The variable $h_j$ is an integral of the same kind
+over a simplex of volume $1/j!$ (with $i(r)=0$, $C_0=0$ on the first interval). By Jensen's inequality $h_j\ge\frac1{j!}\exp(\bar G-\bar\Delta)$, where bars denote averages over that simplex; $\bar G$ is a centred
+Gaussian variable with variance at most $j$, and $0\le\bar\Delta\le j$. For each choice of the times in the numerator, $\Var(G-\bar G)\le4j$, so $\E\exp(G-\bar G-\Delta+\bar\Delta)\le e^{2j+j}$. This proves~\eqref{eq:Mh}.
+
+\subsection*{Doubling the number of levels}
+Run $X$ from $x$ and a stationary copy $\hat X$ with the same noise, and let $\hat S,\hat Y$ belong to $\hat X$. Let
+$\Lambda_h(t)=\E\max_{j\le h}\abs{S_j(t)-\hat S_j(t)}$. \phantomsection\label{def:15}We use stages $k=1,2,4,\dots,2^{\lfloor\log_2d\rfloor}$, the first of which starts at time $t_b$. Stage $k$ goes from $k-1$ levels to
+$h=\min\{2k-1,d\}$ levels. Let $t_k\ge t_b$ be its starting time. We introduce a third solution $X'$, started at time $t_k$ from
+\[
+ S'_j(t_k)=\hat S_j(t_k)\ (j<k),\qquad S'_j(t_k)=S_j(t_k)\ (j\ge k),
+\]
+with the same noise. By Lemma~\ref{lem:max}, $\max_j\abs{S'_j-S_j}$ is at most $\max_{j<k}\abs{\hat S_j(t_k)-S_j(t_k)}$ from then on. The solutions
+$X'$ and $\hat X$ agree on the levels below $k$ for all times, as~\eqref{eq:S} is triangular. For $j\ge k$, the means above give
+$\E\abs{Y'_j(t_k)-\hat Y_j(t_k)}\le3\cdot2^j/j!$. Let the stage last $\tau+1$ units of time. By~\eqref{eq:T}, after time $\tau$,
+$\E\abs{Y'_l-\hat Y_l}\le\sum_{j=k}^lT_{lj}(\tau)\,3\cdot2^j/j!$. On the last unit we use $\abs{\log s-\log s'}\le\abs{s-s'}/\min(s,s')$ and~\eqref{eq:Mh}, and get at the end of the stage
+\begin{align*}
+ \sum_{i=k}^h\E\abs{S'_i-\hat S_i}
+ &\le\sum_{i=k}^h\sum_{j=k}^i\sum_{l=j}^ie^{3i}\frac{i!}{(i-l)!}\cdot\frac{2^{l-j}e^{-j\tau/2}}{(l-j)!}\cdot\frac{3\cdot2^j}{j!}\\
+ &=3\sum_{i=k}^he^{3i}\sum_{j=k}^i\binom ij2^j3^{i-j}e^{-j\tau/2}\le3h(5e^3)^he^{-k\tau/2},
+\end{align*}
+because $\sum_l2^{l-j}/((i-l)!(l-j)!)=3^{i-j}/(i-j)!$. We take $\tau=\tau_k=4\log(5e^3)+\frac2k\log(3d^3/\epsilon)$. Since $h<2k$, the last expression is at most $\epsilon/d^2$. Therefore
+$\Lambda_h(t_k+\tau_k+1)\le\Lambda_{k-1}(t_k)+\epsilon/d^2$, with $\Lambda_0=0$.
+
+There are at most $d$ stages, so at the end $\Lambda_d\le\epsilon/d$. The matrix $Q$ of Lemma~\ref{lem:smooth} is $\Sigma\Sigma^{\mathsf T}$, where $\Sigma$ is the lower triangular matrix of ones, and $\Sigma^{-1}$ takes first differences, so $\norm{Q^{-1/2}}=\norm{\Sigma^{-1}}\le2$.
+One more unit of time and Lemma~\ref{lem:smooth} give a total variation distance of at most $\sqrt d\,\epsilon/d\le\epsilon$. The total time is
+\[
+ t_b+1+\sum_k(\tau_k+1)\le2K_x+2\log(2d)+1+(1+\log_2d)\bigl(1+4\log(5e^3)\bigr)+4\log\frac{3d^3}\epsilon,
+\]
+which has the form~\eqref{eq:mix}, and the distance does not increase afterwards.
+
+\subsection*{The lower bound}
+Start from $0$. By Lemma~\ref{lem:nonexp}, $S_d(t)\ge C_d(t)-dt$, and $C_d(t)$ has variance $dt$. Let $t=(1-\gamma)\log d$ and $z=-(1-\gamma/2)d\log d$. Then $\P(S_d(t)>z)\ge\P(C_d(t)>-\frac\gamma2d\log d)\to1$. On the other hand
+$\pi(S_d>z)\le e^{-z}\int Y_d\,d\pi=e^{-z}2^d/d!\to0$ by Stirling's formula. So the distance tends to $1$. \qed
+
+\section{General decreasing forces: proof of Theorem \ref{thm:gen}}\label{sec:gen}
+
+Let $u$ satisfy~\eqref{eq:D}, let $\mu_i\le-m$ and $\Gamma_{ii}\le v$. \phantomsection\label{def:16}By continuity there is $z_0<z_1$ with $u(z_0)\le m/2$. Put $\ell=z_1-z_0$,
+$\varphi_1=\varphi(z_1)>0$ and $b=m/2$.
+
+\subsection*{The choice of $\lambda$}
+For $q\ge0$ and $0<s\le v$ let $r_\pm=(b\pm\sqrt{b^2+2qs})/s$ and
+\[
+ g_{q,s}=\frac{r_+-r_-}{r_+e^{r_-\ell}-r_-e^{r_+\ell}},\qquad G(q)=\sup_{0<s\le v}g_{q,s} .
+\]
+We show below that $g_{q,s}$ is the Laplace transform at $q$ of the time at which a reflected Brownian motion with drift $-b$ and variance $s$, started at $0$, reaches $\ell$. So $g_{q,s}<1$ for $q>0$; it is continuous in $s$ and
+tends to $0$ as $s\to0$, hence $G(q)<1$. It is also nonincreasing in $q$. For $0<\lambda\le b^2/(2v)$ let
+\[
+ \eta(\lambda)=\frac{b-\sqrt{b^2-2\lambda v}}v=\frac{2\lambda}{b+\sqrt{b^2-2\lambda v}} .
+\]
+As $\lambda\to0$ we have $\eta(\lambda)\to0$, so we can fix $\lambda_0>0$ that depends only on $u,m,v$ (through $z_0,z_1$) such that
+\begin{equation}\label{eq:adm}
+ \lambda_0\le\frac{\varphi_1}2,\qquad\lambda_0\le\frac{3m^2}{32v},\qquad\rho_0:=e^{\ell\eta}G(\varphi_1-\lambda_0)<1,\qquad\eta:=\eta(\lambda_0).
+\end{equation}
+The second condition gives $\sqrt{b^2-2\lambda_0v}\ge m/4$, hence $\eta\le8\lambda_0/(3m)\le m/(4v)$.
+
+\begin{lemma}\label{lem:scalar}
+Let $0<\sigma^2\le v$ and $\nu\le-m$, let $w$ be a standard Brownian motion and let $Z$ solve $dZ=\sigma\,dw+(\nu+u(Z))\,dt$ with $Z(0)=z$. There is a constant $c$ that depends only on $\rho_0$ such that
+for all $s,h\ge0$
+\[
+ \E\exp\Bigl(-\int_s^{s+h}\varphi(Z(r))\,dr\Bigr)\le A(z)e^{-\lambda_0h},\qquad A(z)=c\,e^{\eta(z-z_0)_+}.
+\]
+Moreover $\sup_{t\ge0}\E e^{2\eta(Z(t)-z_0)_+}\le2e^{2\eta(z-z_0)_+}$.
+\end{lemma}
+\begin{proof}
+We compare $Z$ above the level $z_0$ with a reflected Brownian motion with negative drift. This makes the times that $Z$ spends high up short, and the integral of $\varphi(Z)$ grows during the rest of the time.
+
+\emph{Domination.} Let $N(t)=\sigma w(t)-bt$, and let $R$ be the reflection of $(z-z_0)_++N$ at $0$. Above $z_0$ the drift of $Z$ is at most $-m+u(z_0)\le-b$. We claim $(Z-z_0)_+\le R$. Suppose $Z(t)>z_0$.
+If $Z$ was at or below $z_0$ before $t$, let $t'$ be the last such time. Then $Z(t)-z_0\le N(t)-N(t')\le R(t)-R(t')\le R(t)$, as $R-N$ is nondecreasing. If not, $Z(t)-z_0\le z-z_0+N(t)\le R(t)$. The same holds after any time
+at which $Z=z_0$, with $R$ started again from $0$.
+
+\emph{Two hitting times.} Let $T$ be the time at which $R$, started at $0$, reaches $\ell$. The function $f(y)=\alpha e^{r_+y}+\alpha'e^{r_-y}$ with $s=\sigma^2$, $f'(0)=0$ and $f(\ell)=1$ solves $\frac{\sigma^2}2f''-bf'=qf$. So $e^{-qt}f(R(t))$ is a bounded martingale up to $T$, and
+$\E e^{-qT}=f(0)=g_{q,\sigma^2}$. Let $T'$ be the time at which $N$ reaches $-y$, $y\ge0$. For
+$\zeta=(b-\sqrt{b^2-2\lambda_0\sigma^2})/\sigma^2$ the process $\exp(\zeta N(t)+\lambda_0t)$ is a positive martingale, because $b\zeta-\sigma^2\zeta^2/2=\lambda_0$; by Fatou's lemma $\E e^{\lambda_0T'}\le e^{\zeta y}$. Here
+$\zeta=2\lambda_0/(b+\sqrt{b^2-2\lambda_0\sigma^2})$ increases with $\sigma^2$, so $\zeta\le\eta$.
+
+\emph{Cycles.} First let $s=0$. Let $T_0$ be the first time at which $Z=z_0$. After $T_0$ the path consists of cycles: up from $z_0$ to $z_1$, taking a time $\tau$, and down from $z_1$ to $z_0$, taking a time
+$\tau'$. By the strong Markov property these times are independent, and by domination $\tau$ is at least a copy of $T$ and $\tau'$ is at most a copy of $T'$ with $y=\ell$. During an up phase $Z\le z_1$ and
+so $\varphi(Z)\ge\varphi_1>\lambda_0$. During a down phase we only use $\varphi\ge0$. For one cycle put $\xi=\lambda_0(\tau+\tau')-\varphi_1\tau$. Then
+\[
+ \E e^\xi\le G(\varphi_1-\lambda_0)e^{\ell\eta}=\rho_0<1 .
+\]
+Before $T_0$, if $z\le z_0$ then $\varphi(Z)\ge\varphi_1\ge\lambda_0$, and if $z>z_0$ then $T_0$ is at most a copy of $T'$ with $y=z-z_0$. Let $\xi_1,\xi_2,\dots$ belong to the successive cycles and $\Xi_n=\exp(\xi_1+\dots+\xi_n)$.
+If $h$ falls after $n$ complete cycles, where $n=0$ includes the case $h<T_0$, then
+\[
+ \exp\Bigl(\lambda_0h-\int_0^h\varphi(Z)\Bigr)\le e^{\lambda_0T_0\mathbf 1\{z>z_0\}}\,(\Xi_n+\Xi_{n+1}):
+\]
+if $h$ lies in an up phase the last, incomplete, cycle contributes a factor at most $1$, and if it lies in a down phase a factor at most $e^{\xi_{n+1}}$. We sum over all $n\ge0$ and take expectations. This gives the
+bound $\frac{1+\rho_0}{1-\rho_0}e^{\eta(z-z_0)_+}e^{-\lambda_0h}$ for $s=0$.
+
+\emph{Other $s$.} Let $\eta'\in\{\eta,2\eta\}$. We have $R(t)\le(z-z_0)_++R^0(t)$, where $R^0$ is started at $0$. The variable $R^0(t)$ has the law of $\sup_{r\le t}N(r)$, which is dominated by an exponential variable of rate $2b/\sigma^2\ge m/v$. As $\eta'\le m/(2v)$,
+\[
+ \E e^{\eta'(Z(t)-z_0)_+}\le e^{\eta'(z-z_0)_+}\frac{m/v}{m/v-\eta'}\le2e^{\eta'(z-z_0)_+}.
+\]
+With $\eta'=2\eta$ this is the last claim of the lemma. With $\eta'=\eta$, the Markov property at time $s$ gives the first claim with $c=2(1+\rho_0)/(1-\rho_0)$.
+\end{proof}
+
+\subsection*{The difference of two solutions}
+Let $X,\tilde X$ be two solutions of~\eqref{eq:sde} with the same noise, started from $x,\tilde x$, let $D_j=S_j-\tilde S_j$ and $D_0=0$. By~\eqref{eq:S},
+\begin{equation}\label{eq:D-ode}
+ \frac{d}{dt}D_j=u(X_j)-u(\tilde X_j)=-\kappa_j(D_j-D_{j-1}),\qquad\kappa_j\ge\varphi(\max(X_j,\tilde X_j)),
+\end{equation}
+where $\kappa_j=(u(\tilde X_j)-u(X_j))/(X_j-\tilde X_j)$ if $X_j\ne\tilde X_j$ and $\kappa_j=\varphi(X_j)$ otherwise. Let $Z_j$ be the solution of $dZ_j=dB_j+(\mu_j+u(Z_j))\,dt$ with $Z_j(0)=\max(x_j,\tilde x_j)$.
+By Lemma~\ref{lem:nonexp} it lies above $X_j$ and $\tilde X_j$, and so
+\begin{equation}\label{eq:psi}
+ \kappa_j\ge\psi_j:=\varphi(Z_j).
+\end{equation}
+
+\begin{lemma}\label{lem:chain}
+For locally integrable rates $k_1,\dots,k_d\ge0$ let $p^k$ solve $\frac d{dt}p_j=-k_j(p_j-p_{j-1})$, $p_j(0)=1$, $p_0=0$. Then $0\le p^k_{j-1}\le p^k_j\le1$. With $\kappa,\psi$ as above,
+$\max_j\abs{D_j(t)}\le\max_j\abs{D_j(0)}\,p^\psi_d(t)$. Moreover $p^\psi_d(t)\le\sum_{j=1}^d\exp\bigl(-\int_{(j-1)t/d}^{jt/d}\psi_j\bigr)$.
+\end{lemma}
+\begin{proof}
+By induction $p_{j-1}$ is nonincreasing, so $\frac d{dt}(p_j-p_{j-1})\ge-k_j(p_j-p_{j-1})$ and $p_j\ge p_{j-1}$; hence $p_j$ is nonincreasing too. The equation~\eqref{eq:D-ode} is linear and its solution depends monotonically on the starting vector, so
+$\abs{D_j(t)}\le\max_i\abs{D_i(0)}\,p_j^\kappa(t)$. Let $e_j=p^\psi_j-p^\kappa_j$. Then
+\[
+ \frac d{dt}e_j=-\psi_je_j+\psi_je_{j-1}+(\kappa_j-\psi_j)(p^\kappa_j-p^\kappa_{j-1})\ge-\psi_je_j+\psi_je_{j-1},
+\]
+and $e_j\ge0$ by induction. This proves the second claim. For the last one, $p=p^\psi$ satisfies, for $s\le t$,
+\[
+ p_j(t)=e^{-\int_s^t\psi_j}p_j(s)+\int_s^t\psi_j(r)e^{-\int_r^t\psi_j}p_{j-1}(r)\,dr\le e^{-\int_s^t\psi_j}+p_{j-1}(s),
+\]
+because $p_{j-1}$ is nonincreasing. We apply this for $j=d,d-1,\dots,1$ on the intervals $[(j-1)t/d,jt/d]$.
+\end{proof}
+
+\begin{proposition}\label{prop:contr}
+Let $D^*=\max_j\abs{S_j(x)-S_j(\tilde x)}$ and $\omega\ge1$. Then
+\[
+ \E\max_j\abs{D_j(t)}^\omega\le (D^*)^\omega\sum_{j=1}^d\bigl(A(x_j)+A(\tilde x_j)\bigr)e^{-\lambda_0t/d}.
+\]
+If $\Gamma$ is diagonal and $0<\lambda<\lambda_0$, then with $c'=\max\{1,\lambda/(\lambda_0-\lambda)\}$
+\[
+ \E\max_j\abs{D_j(t)}^\omega\le (D^*)^\omega\prod_{j=1}^d(1+c'A(x_j))(1+c'A(\tilde x_j))\,e^{-\lambda t}.
+\]
+\end{proposition}
+\begin{proof}
+Since $0\le p^\psi_d\le1$, Lemma~\ref{lem:chain} gives $\max_j\abs{D_j(t)}^\omega\le(D^*)^\omega p^\psi_d(t)$. The first claim follows from the last part of that lemma and Lemma~\ref{lem:scalar}, applied to $Z_j$ on
+$[(j-1)t/d,jt/d]$, with $A(\max(y,y'))\le A(y)+A(y')$.
+
+Let $\Gamma$ be diagonal. Then $B_1,\dots,B_d$ are independent, and $\psi_j$ is a function of $B_j$ and the starting points only. So $\psi_1,\dots,\psi_d$ are independent, and $p_{j-1}^\psi$, a function of $\psi_1,\dots,\psi_{j-1}$, is
+independent of $\psi_j$. Let $z_j=Z_j(0)$, let $\bar p_j(t)=\E p^\psi_j(t)$ and suppose $\bar p_{j-1}(t)\le a_{j-1}e^{-\lambda t}$ for all $t$, with $a_0=0$. Write $E(s)=\exp(-\int_s^t\psi_j)$, so that $E'=\psi_jE$. Then
+\[
+ \bar p_j(t)=\E E(0)+\int_0^t\E[E'(s)]\,\bar p_{j-1}(s)\,ds,
+\]
+and by partial integration and Lemma~\ref{lem:scalar}
+\[
+ \int_0^te^{\lambda(t-s)}\E E'(s)\,ds\le1+\lambda\int_0^te^{\lambda(t-s)}\E E(s)\,ds\le1+\frac{\lambda A(z_j)}{\lambda_0-\lambda}.
+\]
+So we can take $a_j=A(z_j)+a_{j-1}(1+c'A(z_j))$, and then $1+a_j\le(1+a_{j-1})(1+c'A(z_j))$. Finally $1+c'A(z_j)\le(1+c'A(x_j))(1+c'A(\tilde x_j))$.
+\end{proof}
+
+\subsection*{End of the proof of Theorem \ref{thm:gen}}
+Put $\lambda=\lambda_0/2$ and let $\Phi(x)=\sum_j(1+A(x_j))$, $\delta=\lambda_0/d$ in the general case, and $\Phi(x)=\prod_j(1+c'A(x_j))$, $\delta=\lambda$ if $\Gamma$ is diagonal. In both cases Proposition~\ref{prop:contr} gives
+\begin{equation}\label{eq:both}
+ \E\max_j\abs{D_j(t)}^\omega\le(D^*)^\omega\,\Phi(x)\Phi(\tilde x)\,e^{-\delta t}.
+\end{equation}
+Write $\abs{x}_*=\max_j\abs{S_j(x)}$. All moments below are finite: by Lemma~\ref{lem:nonexp}, $C_j(t)-m_jt+S_j(0)\le S_j(t)\le\sum_{i\le j}Z_i(t)$, and Lemma~\ref{lem:scalar} bounds exponential moments of $Z_i(t)_+$, so $\abs{X(t)}_*$ has moments of every order
+from a fixed starting point, bounded uniformly for $t\in[0,1]$. Also
+\begin{equation}\label{eq:Phi2}
+ \sup_{t\ge0}\E_0\Phi(X(t))^2<\infty .
+\end{equation}
+In the general case this is the last part of Lemma~\ref{lem:scalar}. If $\Gamma$ is diagonal, $\Phi$ is increasing in each coordinate and $X_j\le Z_j$ for all $j$ at once, where $Z_1,\dots,Z_d$ start from $0$ and are independent, and the lemma bounds each factor.
+
+\emph{Existence of $\pi$.} For $r\in(0,1]$ start $X$ from $0$ and $\tilde X$ from a point with the law $P_r(0,\cdot)$, independent of the noise that drives both. After time $t$ they have the laws $P_t(0,\cdot)$ and $P_{t+r}(0,\cdot)$. By~\eqref{eq:both}, \eqref{eq:Phi2} and the
+Cauchy--Schwarz inequality, $\E\max_j\abs{D_j(t)}^\omega\le C_\omega e^{-\delta t}$ for $\omega\in\{1,4\}$. Two consequences follow. With $\omega=4$ and $r=1$, $\bigl(\E_0\abs{X(n+1)}_*^4\bigr)^{1/4}\le\bigl(\E_0\abs{X(n)}_*^4\bigr)^{1/4}+Ce^{-\delta n/4}$, so
+$\sup_n\E_0\abs{X(n)}_*^4<\infty$. With $\omega=1$ and Lemma~\ref{lem:smooth}, applied after time $t$, $\norm{P_{t+1+r}(0,\cdot)-P_{t+1}(0,\cdot)}_\TV\le Ce^{-\delta t}$. So $P_t(0,\cdot)$ converges in total variation to a law $\pi$, which is stationary, and by~\eqref{eq:Phi2} and Fatou's lemma
+$\int(\abs{y}_*^4+\Phi(y)^2)\,\pi(dy)<\infty$.
+
+\emph{Convergence.} Start $X$ from $x$ and $\tilde X$ from $\pi$. By~\eqref{eq:both} with $\omega=1$ and Lemma~\ref{lem:smooth},
+\[
+ \norm{P_{t+1}(x,\cdot)-\pi}_\TV\le\tfrac12\sqrt d\,\norm{Q^{-1/2}}\,\Phi(x)e^{-\delta t}\int(\abs{x}_*+\abs{y}_*)\Phi(y)\,\pi(dy)\le C(1+\abs{x}_*)\Phi(x)e^{-\delta t}.
+\]
+The passage from $t+1$ to $t$ changes only $C$, and for $t\le1$ the distance is at most $1\le\Phi(x)$. This also shows that $\pi$ is the only stationary law. Since $\delta\ge\lambda/d$ in the general case and $\delta=\lambda$ in the diagonal case, the theorem holds with $\lambda=\lambda_0/2$. \qed
+
+\begin{remark}
+When $\Gamma$ is not diagonal the rates $\psi_j$ are dependent, and the last part of Lemma~\ref{lem:chain}, which gives each level its own time interval of length $t/d$, avoids this at the cost of the factor $1/d$.
+The upper bound $m_1^2/(2q_1)$ of Theorem~\ref{thm:upper}(2) holds for the forces of this section as well, with the same proof.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Forces that are not monotone.} Tang's assumptions allow $u$ to increase on part of $(0,\infty)$. Then the rates $\kappa_j$ in~\eqref{eq:D-ode} can be negative, and Lemmas~\ref{lem:max} and~\ref{lem:chain} fail. Does~\eqref{eq:conj} hold, with $C$ independent of $d$?
+\item \emph{Correlated noise.} For decreasing forces outside~\eqref{eq:E} and $\Gamma$ with bounded norm, is the rate bounded below independently of $d$? The proof of Proposition~\ref{prop:contr} uses the independence of $\psi_1,\dots,\psi_d$.
+\item \emph{The exact rate.} For $u(x)=e^{-x}$, is the best rate always $\delta_*$? For $\Gamma=\Id$ and $\mu=(-m,0,\dots,0)$ it lies between $m^2/(2d)$ and $2m^2/d$ if $m\le d$. The upper bound compares tails of $S_d$ only.
+\item \emph{Bounded variances only.} If $\Gamma_{ii}\le v$ but the norm of $\Gamma$ grows with $d$, Corollary~\ref{cor:cases}(c) gives the order $1/d$. Is this order attained for some $\Gamma$ when all drifts are at most $-m$?
+\item \emph{Cutoff.} In Theorem~\ref{thm:mix}, is there a constant $c$ such that the distance from $0$ falls from near $1$ to near $0$ around time $c\log d$? The proof gives only $c\ge1$ and a much larger upper bound.
+\item \emph{Reflection.} As $\beta\to\infty$ the force $e^{-\beta x}$ becomes reflection at $0$, and~\eqref{eq:delta} becomes a maximum over all $\theta\ge0$. Does Theorem~\ref{thm:exp} hold for reflected Brownian queues in tandem with this limiting rate? The constant $C$ in our proof is not controlled as $\beta\to\infty$.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. An OpenAI Codex agent proved
+the bounds for the forces~\eqref{eq:E} with drifts bounded away from $0$ and Theorem~\ref{thm:mix}; three other agents read these proofs and reported no error. A Claude agent (Anthropic) proved Theorem~\ref{thm:gen},
+and another Claude agent, which was given the proof without any opinion about it, reported no error. A third Claude agent (Opus 5.6) proved Theorems~\ref{thm:exp} and~\ref{thm:upper} in the form given here and wrote the manuscript, and a fourth, which was given only the manuscript, checked all proofs.
+The question is Tang's~\cite{Tang19}. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BB23} S.~Banerjee and B.~Brown, Dimension-free local convergence and perturbations for reflected Brownian motions,
+\emph{Ann. Appl. Probab.} \textbf{33} (2023), 376--416. \url{https://doi.org/10.1214/22-AAP1818}
+\bibitem{BB20} S.~Banerjee and A.~Budhiraja, Parameter and dimension dependence of convergence rates to stationarity for reflecting
+Brownian motions, \emph{Ann. Appl. Probab.} \textbf{30} (2020), 2005--2029. \url{https://doi.org/10.1214/19-AAP1550}
+\bibitem{BC20} J.~Blanchet and X.~Chen, Rates of convergence to stationarity for reflected Brownian motion,
+\emph{Math. Oper. Res.} \textbf{45} (2020), 660--681. \url{https://doi.org/10.1287/moor.2019.1006}
+\bibitem{LS10} N.~N.~Leonenko and N.~\v Suvak, Statistical inference for reciprocal gamma diffusion process,
+\emph{J. Statist. Plann. Inference} \textbf{140} (2010), 30--51. \url{https://doi.org/10.1016/j.jspi.2009.06.009}
+\bibitem{OC12} N.~O'Connell, Directed polymers and the quantum Toda lattice, \emph{Ann. Probab.} \textbf{40} (2012), 437--458.
+\url{https://doi.org/10.1214/10-AOP632}
+\bibitem{OO15} N.~O'Connell and J.~Ortmann, Product-form invariant measures for Brownian motion with drift satisfying a skew-symmetry type
+condition, \emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{11} (2014), 307--329. \href{https://arxiv.org/abs/1201.5586}{arXiv:1201.5586}.
+\bibitem{OY01} N.~O'Connell and M.~Yor, Brownian analogues of Burke's theorem, \emph{Stochastic Process. Appl.} \textbf{96}
+(2001), 285--304. \url{https://doi.org/10.1016/S0304-4149(01)00119-3}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Tang19} W.~Tang, Exponential ergodicity and convergence for generalized reflected Brownian motion,
+\emph{Queueing Syst.} \textbf{92} (2019), 83--101. \url{https://doi.org/10.1007/s11134-019-09610-5}
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.5\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$X_i$, $B$, $\mu_i$, $u$, $\Gamma$ & the queues, the noise, the drifts, the force, the covariance matrix of $B(1)$ & Section~\ref{sec:intro} & \eqref{eq:sde}\\
+$P_t$, $\pi$ & transition kernel and stationary law of $X$ & Section~\ref{sec:intro} & page~\pageref{def:2}\\
+$S_j$, $m_j$, $q_j$ & $X_1+\dots+X_j$, minus its drift, the variance of its noise & Section~\ref{sec:intro} & \eqref{eq:mq}\\
+$\beta$, $g$ & exponent and slowly varying factor of an exponential force & Section~\ref{sec:intro} & \eqref{eq:E}\\
+$\delta_*$, $\theta$, $n_*$ & the rate for exponential forces, the maximizer, the number of slowest levels & Section~\ref{sec:intro} & \eqref{eq:delta}, \eqref{eq:thm1}\\
+$\rho(m,v)$ & the rate for one queue & Section~\ref{sec:intro} & Corollary~\ref{cor:cases}\\
+$K_x$ & largest mean of the first coordinates of $x$ & Section~\ref{sec:intro} & Theorem~\ref{thm:mix}\\
+$\varphi$, $z_1$ & smallest slope of $u$ to the left of a point; a level where $u$ is small & Section~\ref{sec:intro} & \eqref{eq:phi}, \eqref{eq:D}\\
+$C_j$, $Q$ & $B_1+\dots+B_j$ and the covariance matrix of $(C_j(1))_j$ & Section~\ref{sec:prelim} & page~\pageref{def:9}\\
+$Z_k$ & one-dimensional diffusion above $X_k$ & Section~\ref{sec:prelim} & Lemma~\ref{lem:nonexp}\\
+$Y_j$, $H_j$, $F$ & $e^{S_j}$, its propagator, its source & Section~\ref{sec:exp} & \eqref{eq:Y}\\
+$a$, $L$, $r_j(p)$ & bounds for $F$; $pm_j-p^2q_j/2$ & Section~\ref{sec:exp} & page~\pageref{def:12}\\
+$M_{jl}$, $h_j$, $h_j'$, $K$ & the random coefficients over one unit of time; $K_{jl}=\E M_{jl}^p$ & Section~\ref{sec:exp} & Lemma~\ref{lem:block}\\
+$V$, $\chi_t$ & weight function and rate in the proof of Theorem~\ref{thm:exp} & Section~\ref{sec:exp} & page~\pageref{def:14}\\
+$T_{lj}$, $\Lambda_h$, $\tau_k$ & mean propagator, distance on $h$ levels, length of a stage & Section~\ref{sec:mix} & page~\pageref{def:15}\\
+$z_0$, $\ell$, $\varphi_1$, $b$ & $u(z_0)\le m/2$, $z_1-z_0$, $\varphi(z_1)$, $m/2$ & Section~\ref{sec:gen} & page~\pageref{def:16}\\
+$\lambda_0$, $\eta$, $\rho_0$, $G$, $A$ & the rate for general forces and the constants in its proof & Section~\ref{sec:gen} & \eqref{eq:adm}\\
+$D_j$, $\kappa_j$, $\psi_j$, $p^k$ & difference of two solutions, its rates, their lower bounds, the comparison system & Section~\ref{sec:gen} & \eqref{eq:D-ode}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
