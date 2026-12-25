@@ -1,5 +1,7 @@
 # The relaxation time of softly reflected Brownian queues in tandem
 
+Zenodo: [doi:10.5281/zenodo.25566205](https://doi.org/10.5281/zenodo.25566205) (all versions).
+
 Yitzchak Shmalo
 
 The paper studies the d-dimensional diffusion
